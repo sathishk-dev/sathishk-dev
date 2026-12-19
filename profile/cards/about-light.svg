@@ -26,49 +26,49 @@
       *, *::before, *::after { animation: none !important; transition: none !important; }
     }
   </style>
-  <rect x="0.75" y="0.75" width="1278.5" height="282.5" rx="14" fill="#FBF3EC" stroke="#EAD3CC" stroke-width="1.5"/>
+  <rect x="0.75" y="0.75" width="1278.5" height="282.5" rx="14" fill="#F4FAF5" stroke="#CCE3D1" stroke-width="1.5"/>
   
     <!-- Header bar -->
-    <rect x="24" y="20" width="8" height="8" rx="2" fill="#E1141A"/>
-    <rect x="35" y="20" width="8" height="8" rx="2" fill="#F08A80"/>
-    <rect x="46" y="20" width="8" height="8" rx="2" fill="#F7C6BF"/>
-    <text x="68" y="29" font-size="14" font-weight="700" fill="#1E0B0C">$ git log --graph --oneline --decorate</text>
-    <line x1="24" y1="50" x2="1256" y2="50" stroke="#EAD3CC" stroke-width="1"/>
+    <rect x="24" y="20" width="8" height="8" rx="2" fill="#30A14E"/>
+    <rect x="35" y="20" width="8" height="8" rx="2" fill="#40C463"/>
+    <rect x="46" y="20" width="8" height="8" rx="2" fill="#9BE9A8"/>
+    <text x="68" y="29" font-size="14" font-weight="700" fill="#0B2014">$ git log --graph --oneline --decorate</text>
+    <line x1="24" y1="50" x2="1256" y2="50" stroke="#CCE3D1" stroke-width="1"/>
 
     <!-- Branch line -->
-    <line class="branch" x1="48" y1="94" x2="48" y2="226" stroke="#F08A80" stroke-width="2.5" stroke-linecap="round"/>
+    <line class="branch" x1="48" y1="94" x2="48" y2="226" stroke="#40C463" stroke-width="2.5" stroke-linecap="round"/>
 
     <!-- Commits -->
     <g class="commit" style="animation-delay:0.00s">
-      <rect x="42" y="88" width="12" height="12" rx="3" fill="#E1141A" stroke="#FBF3EC" stroke-width="2"/>
-      <text x="74" y="99" font-size="14.5" font-weight="700" fill="#E1141A">80f9cf3</text>
+      <rect x="42" y="88" width="12" height="12" rx="3" fill="#30A14E" stroke="#F4FAF5" stroke-width="2"/>
+      <text x="74" y="99" font-size="14.5" font-weight="700" fill="#30A14E">80f9cf3</text>
       <g transform="translate(152, 83)">
-          <rect x="0" y="0" width="122" height="22" rx="5" fill="#F1E2DD" stroke="#E1141A" stroke-width="1"/>
-          <text x="61" y="15" text-anchor="middle" font-size="11.5" font-weight="700" fill="#9A0B10">(HEAD -&gt; main)</text>
+          <rect x="0" y="0" width="122" height="22" rx="5" fill="#E2EFE5" stroke="#30A14E" stroke-width="1"/>
+          <text x="61" y="15" text-anchor="middle" font-size="11.5" font-weight="700" fill="#196127">(HEAD -&gt; main)</text>
         </g>
-      <text x="286" y="99" font-size="14.5" fill="#1E0B0C">feat: building animated SVG profile cards</text>
-      <text x="1244" y="99" text-anchor="end" font-size="13" fill="#7A5E5A">today</text>
+      <text x="286" y="99" font-size="14.5" fill="#0B2014">feat: building animated SVG profile cards</text>
+      <text x="1244" y="99" text-anchor="end" font-size="13" fill="#4E6E59">today</text>
     </g>
     <g class="commit" style="animation-delay:0.28s">
-      <rect x="42" y="132" width="12" height="12" rx="3" fill="#F08A80" stroke="#FBF3EC" stroke-width="2"/>
-      <text x="74" y="143" font-size="14.5" font-weight="700" fill="#E1141A">a0fd2f4</text>
+      <rect x="42" y="132" width="12" height="12" rx="3" fill="#40C463" stroke="#F4FAF5" stroke-width="2"/>
+      <text x="74" y="143" font-size="14.5" font-weight="700" fill="#30A14E">a0fd2f4</text>
       
-      <text x="152" y="143" font-size="14.5" fill="#1E0B0C">learn: diving deeper into OpenSearch, Logstash and Kafka</text>
-      <text x="1244" y="143" text-anchor="end" font-size="13" fill="#7A5E5A">this week</text>
+      <text x="152" y="143" font-size="14.5" fill="#0B2014">learn: diving deeper into OpenSearch, Logstash and Kafka</text>
+      <text x="1244" y="143" text-anchor="end" font-size="13" fill="#4E6E59">this week</text>
     </g>
     <g class="commit" style="animation-delay:0.56s">
-      <rect x="42" y="176" width="12" height="12" rx="3" fill="#F08A80" stroke="#FBF3EC" stroke-width="2"/>
-      <text x="74" y="187" font-size="14.5" font-weight="700" fill="#E1141A">e5bfcbf</text>
+      <rect x="42" y="176" width="12" height="12" rx="3" fill="#40C463" stroke="#F4FAF5" stroke-width="2"/>
+      <text x="74" y="187" font-size="14.5" font-weight="700" fill="#30A14E">e5bfcbf</text>
       
-      <text x="152" y="187" font-size="14.5" fill="#1E0B0C">ship: launched interactive terminal and illustration portfolios</text>
-      <text x="1244" y="187" text-anchor="end" font-size="13" fill="#7A5E5A">last month</text>
+      <text x="152" y="187" font-size="14.5" fill="#0B2014">ship: launched interactive terminal and illustration portfolios</text>
+      <text x="1244" y="187" text-anchor="end" font-size="13" fill="#4E6E59">last month</text>
     </g>
     <g class="commit" style="animation-delay:0.84s">
-      <rect x="42" y="220" width="12" height="12" rx="3" fill="#F08A80" stroke="#FBF3EC" stroke-width="2"/>
-      <text x="74" y="231" font-size="14.5" font-weight="700" fill="#E1141A">0b83a9c</text>
+      <rect x="42" y="220" width="12" height="12" rx="3" fill="#40C463" stroke="#F4FAF5" stroke-width="2"/>
+      <text x="74" y="231" font-size="14.5" font-weight="700" fill="#30A14E">0b83a9c</text>
       
-      <text x="152" y="231" font-size="14.5" fill="#1E0B0C">init: started crafting full-stack web apps and UI systems</text>
-      <text x="1244" y="231" text-anchor="end" font-size="13" fill="#7A5E5A">2024</text>
+      <text x="152" y="231" font-size="14.5" fill="#0B2014">init: started crafting full-stack web apps and UI systems</text>
+      <text x="1244" y="231" text-anchor="end" font-size="13" fill="#4E6E59">2024</text>
     </g>
   
 </svg>

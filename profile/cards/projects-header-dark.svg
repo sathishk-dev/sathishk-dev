@@ -16,11 +16,11 @@
       *, *::before, *::after { animation: none !important; transition: none !important; }
     }
   </style>
-  <rect x="0.75" y="0.75" width="1278.5" height="66.5" rx="14" fill="#140A0B" stroke="#2E1A1C" stroke-width="1.5"/>
+  <rect x="0.75" y="0.75" width="1278.5" height="66.5" rx="14" fill="#07110C" stroke="#142E1E" stroke-width="1.5"/>
   
-    <rect x="24" y="29" width="10" height="10" rx="2.5" fill="#E1141A"/>
-    <text x="44" y="39" font-size="16" font-weight="700" fill="#FBF3EC">Featured Projects</text>
-    <text x="234" y="39" font-size="13" fill="#A98F8B">4 selected repositories</text>
-    <rect class="msq" x="1126" y="28" width="11" height="11" rx="2.5" fill="#5A0D12" style="animation-delay:0.00s"/><rect class="msq" x="1142" y="28" width="11" height="11" rx="2.5" fill="#9A1218" style="animation-delay:0.08s"/><rect class="msq" x="1158" y="28" width="11" height="11" rx="2.5" fill="#E1141A" style="animation-delay:0.16s"/><rect class="msq" x="1174" y="28" width="11" height="11" rx="2.5" fill="#FF5A5E" style="animation-delay:0.24s"/><rect class="msq" x="1190" y="28" width="11" height="11" rx="2.5" fill="#5A0D12" style="animation-delay:0.32s"/><rect class="msq" x="1206" y="28" width="11" height="11" rx="2.5" fill="#9A1218" style="animation-delay:0.40s"/><rect class="msq" x="1222" y="28" width="11" height="11" rx="2.5" fill="#E1141A" style="animation-delay:0.48s"/><rect class="msq" x="1238" y="28" width="11" height="11" rx="2.5" fill="#FF5A5E" style="animation-delay:0.56s"/>
+    <rect x="24" y="29" width="10" height="10" rx="2.5" fill="#26A641"/>
+    <text x="44" y="39" font-size="16" font-weight="700" fill="#E6F7EC">Featured Projects</text>
+    <text x="234" y="39" font-size="13" fill="#7DA68C">4 selected repositories</text>
+    <rect class="msq" x="1126" y="28" width="11" height="11" rx="2.5" fill="#0E4429" style="animation-delay:0.00s"/><rect class="msq" x="1142" y="28" width="11" height="11" rx="2.5" fill="#006D32" style="animation-delay:0.08s"/><rect class="msq" x="1158" y="28" width="11" height="11" rx="2.5" fill="#26A641" style="animation-delay:0.16s"/><rect class="msq" x="1174" y="28" width="11" height="11" rx="2.5" fill="#39D353" style="animation-delay:0.24s"/><rect class="msq" x="1190" y="28" width="11" height="11" rx="2.5" fill="#0E4429" style="animation-delay:0.32s"/><rect class="msq" x="1206" y="28" width="11" height="11" rx="2.5" fill="#006D32" style="animation-delay:0.40s"/><rect class="msq" x="1222" y="28" width="11" height="11" rx="2.5" fill="#26A641" style="animation-delay:0.48s"/><rect class="msq" x="1238" y="28" width="11" height="11" rx="2.5" fill="#39D353" style="animation-delay:0.56s"/>
   
 </svg>

@@ -17,18 +17,18 @@
       *, *::before, *::after { animation: none !important; transition: none !important; }
     }
   </style>
-  <rect x="0.75" y="0.75" width="303.5" height="80.5" rx="14" fill="#FBF3EC" stroke="#EAD3CC" stroke-width="1.5"/>
+  <rect x="0.75" y="0.75" width="303.5" height="80.5" rx="14" fill="#F4FAF5" stroke="#CCE3D1" stroke-width="1.5"/>
   
     <g transform="translate(20, 19)"><g class="btnSq" style="animation-delay:0.42s">
-      <rect x="0" y="0" width="44" height="44" rx="10" fill="#F1E2DD" stroke="#EAD3CC" stroke-width="1"/>
+      <rect x="0" y="0" width="44" height="44" rx="10" fill="#E2EFE5" stroke="#CCE3D1" stroke-width="1"/>
       <g transform="translate(10, 10) scale(1)">
-        <path d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145C21.69 2.28 24 3.434 24 5.457z" fill="#9A0B10"/>
+        <path d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145C21.69 2.28 24 3.434 24 5.457z" fill="#196127"/>
       </g>
     </g></g>
-    <text x="78" y="37" font-size="14.5" font-weight="700" fill="#1E0B0C">Email</text>
-    <text x="78" y="57" font-size="11" fill="#7A5E5A">sathish31102004@gmail.com</text>
-    <rect x="283" y="26" width="6" height="6" rx="1.5" fill="#F08A80"/>
-    <rect x="283" y="38" width="6" height="6" rx="1.5" fill="#E1141A"/>
-    <rect x="283" y="50" width="6" height="6" rx="1.5" fill="#F7C6BF"/>
+    <text x="78" y="37" font-size="14.5" font-weight="700" fill="#0B2014">Email</text>
+    <text x="78" y="57" font-size="11" fill="#4E6E59">sathish31102004@gmail.com</text>
+    <rect x="283" y="26" width="6" height="6" rx="1.5" fill="#40C463"/>
+    <rect x="283" y="38" width="6" height="6" rx="1.5" fill="#30A14E"/>
+    <rect x="283" y="50" width="6" height="6" rx="1.5" fill="#9BE9A8"/>
   
 </svg>

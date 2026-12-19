@@ -22,7 +22,7 @@ if (!username) {
 }
 
 const OVERVIEW_QUERY = `
-  query ProfileOverview($login: String!) {
+  query ProfileOverview($login: String!, $from: DateTime!, $to: DateTime!) {
     user(login: $login) {
       login
       name
@@ -38,7 +38,29 @@ const OVERVIEW_QUERY = `
       repositories(ownerAffiliations: OWNER, isFork: false, privacy: PUBLIC) {
         totalCount
       }
-      contributionsCollection {
+      pinnedItems(first: 6, types: [REPOSITORY]) {
+        nodes {
+          ... on Repository {
+            name
+            url
+            description
+            stargazerCount
+            forkCount
+            primaryLanguage {
+              name
+              color
+            }
+            repositoryTopics(first: 3) {
+              nodes {
+                topic {
+                  name
+                }
+              }
+            }
+          }
+        }
+      }
+      contributionsCollection(from: $from, to: $to) {
         totalCommitContributions
         restrictedContributionsCount
         totalPullRequestContributions
@@ -84,6 +106,13 @@ const REPOS_QUERY = `
           primaryLanguage {
             name
             color
+          }
+          repositoryTopics(first: 3) {
+            nodes {
+              topic {
+                name
+              }
+            }
           }
           languages(first: 10, orderBy: { field: SIZE, direction: DESC }) {
             edges {
@@ -167,7 +196,14 @@ function computeStreaks(days) {
 }
 
 console.log(`Fetching GitHub data for @${username}...`);
-const overview = await graphql(OVERVIEW_QUERY, { login: username });
+const toDate = new Date();
+const fromDate = new Date(toDate);
+fromDate.setUTCDate(fromDate.getUTCDate() - 365);
+const overview = await graphql(OVERVIEW_QUERY, {
+  login: username,
+  from: fromDate.toISOString(),
+  to: toDate.toISOString(),
+});
 const user = overview.user;
 if (!user) {
   throw new Error(`GitHub user "${username}" not found.`);
@@ -193,11 +229,21 @@ for (const repo of allRepos) {
   totalForks += repo.forkCount ?? 0;
   for (const edge of repo.languages?.edges ?? []) {
     const name = edge.node.name;
-    const prev = langTotals.get(name) ?? { name, color: edge.node.color || '#E1141A', size: 0 };
+    const prev = langTotals.get(name) ?? { name, color: edge.node.color || '#26A641', size: 0 };
     prev.size += edge.size;
     langTotals.set(name, prev);
   }
 }
+
+const mapRepo = (r) => ({
+  name: r.name,
+  url: r.url,
+  description: r.description || '',
+  stars: r.stargazerCount ?? 0,
+  forks: r.forkCount ?? 0,
+  primaryLanguage: r.primaryLanguage,
+  topics: (r.repositoryTopics?.nodes ?? []).map((n) => n?.topic?.name).filter(Boolean),
+});
 
 const languages = [...langTotals.values()].sort((a, b) => b.size - a.size);
 const totalLangBytes = languages.reduce((sum, l) => sum + l.size, 0);
@@ -230,13 +276,8 @@ const payload = {
   totalLanguageBytes: totalLangBytes,
   calendar,
   streaks,
-  repos: allRepos.map((r) => ({
-    name: r.name,
-    url: r.url,
-    description: r.description,
-    stars: r.stargazerCount,
-    primaryLanguage: r.primaryLanguage,
-  })),
+  pinnedRepos: (user.pinnedItems?.nodes ?? []).filter(Boolean).map(mapRepo),
+  repos: allRepos.map(mapRepo),
 };
 
 await fs.mkdir(OUT_DIR, { recursive: true });

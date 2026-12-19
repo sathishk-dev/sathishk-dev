@@ -17,18 +17,18 @@
       *, *::before, *::after { animation: none !important; transition: none !important; }
     }
   </style>
-  <rect x="0.75" y="0.75" width="303.5" height="80.5" rx="14" fill="#FBF3EC" stroke="#EAD3CC" stroke-width="1.5"/>
+  <rect x="0.75" y="0.75" width="303.5" height="80.5" rx="14" fill="#F4FAF5" stroke="#CCE3D1" stroke-width="1.5"/>
   
     <g transform="translate(20, 19)"><g class="btnSq" style="animation-delay:0.00s">
-      <rect x="0" y="0" width="44" height="44" rx="10" fill="#F1E2DD" stroke="#EAD3CC" stroke-width="1"/>
+      <rect x="0" y="0" width="44" height="44" rx="10" fill="#E2EFE5" stroke="#CCE3D1" stroke-width="1"/>
       <g transform="translate(10, 10) scale(1)">
-        <g fill="none" stroke="#9A0B10" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a13.5 13.5 0 0 1 0 18M12 3a13.5 13.5 0 0 0 0 18"/></g>
+        <g fill="none" stroke="#196127" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a13.5 13.5 0 0 1 0 18M12 3a13.5 13.5 0 0 0 0 18"/></g>
       </g>
     </g></g>
-    <text x="78" y="37" font-size="14.5" font-weight="700" fill="#1E0B0C">Portfolio</text>
-    <text x="78" y="57" font-size="11" fill="#7A5E5A">sathishk-dev.web.app</text>
-    <rect x="283" y="26" width="6" height="6" rx="1.5" fill="#F08A80"/>
-    <rect x="283" y="38" width="6" height="6" rx="1.5" fill="#E1141A"/>
-    <rect x="283" y="50" width="6" height="6" rx="1.5" fill="#F7C6BF"/>
+    <text x="78" y="37" font-size="14.5" font-weight="700" fill="#0B2014">Portfolio</text>
+    <text x="78" y="57" font-size="11" fill="#4E6E59">sathishk-dev.web.app</text>
+    <rect x="283" y="26" width="6" height="6" rx="1.5" fill="#40C463"/>
+    <rect x="283" y="38" width="6" height="6" rx="1.5" fill="#30A14E"/>
+    <rect x="283" y="50" width="6" height="6" rx="1.5" fill="#9BE9A8"/>
   
 </svg>

@@ -22,34 +22,34 @@
       *, *::before, *::after { animation: none !important; transition: none !important; }
     }
   </style>
-  <rect x="0.75" y="0.75" width="628.5" height="174.5" rx="14" fill="#140A0B" stroke="#2E1A1C" stroke-width="1.5"/>
+  <rect x="0.75" y="0.75" width="628.5" height="174.5" rx="14" fill="#07110C" stroke="#142E1E" stroke-width="1.5"/>
   
     <g class="pbody" style="animation-delay:0.00s">
       <!-- Repo square badge -->
-      <rect x="24" y="24" width="16" height="16" rx="4" fill="#E1141A"/>
-      <rect x="28" y="28" width="8" height="8" rx="1.5" fill="#140A0B"/>
-      <text x="50" y="38" font-size="16" font-weight="700" fill="#FBF3EC">terminal-portfolio</text>
-      <rect class="psq" x="528" y="28" width="9" height="9" rx="2" fill="#24100F" style="animation-delay:0.00s"/><rect class="psq" x="541" y="28" width="9" height="9" rx="2" fill="#5A0D12" style="animation-delay:0.06s"/><rect class="psq" x="554" y="28" width="9" height="9" rx="2" fill="#9A1218" style="animation-delay:0.12s"/><rect class="psq" x="567" y="28" width="9" height="9" rx="2" fill="#E1141A" style="animation-delay:0.18s"/><rect class="psq" x="580" y="28" width="9" height="9" rx="2" fill="#FF5A5E" style="animation-delay:0.24s"/><rect class="psq" x="593" y="28" width="9" height="9" rx="2" fill="#24100F" style="animation-delay:0.30s"/>
+      <rect x="24" y="24" width="16" height="16" rx="4" fill="#26A641"/>
+      <rect x="28" y="28" width="8" height="8" rx="1.5" fill="#07110C"/>
+      <text x="50" y="38" font-size="16" font-weight="700" fill="#E6F7EC">terminal-portfolio</text>
+      <rect class="psq" x="528" y="28" width="9" height="9" rx="2" fill="#0E2016" style="animation-delay:0.00s"/><rect class="psq" x="541" y="28" width="9" height="9" rx="2" fill="#0E4429" style="animation-delay:0.06s"/><rect class="psq" x="554" y="28" width="9" height="9" rx="2" fill="#006D32" style="animation-delay:0.12s"/><rect class="psq" x="567" y="28" width="9" height="9" rx="2" fill="#26A641" style="animation-delay:0.18s"/><rect class="psq" x="580" y="28" width="9" height="9" rx="2" fill="#39D353" style="animation-delay:0.24s"/><rect class="psq" x="593" y="28" width="9" height="9" rx="2" fill="#0E2016" style="animation-delay:0.30s"/>
 
-      <line x1="24" y1="54" x2="606" y2="54" stroke="#2E1A1C" stroke-width="1"/>
+      <line x1="24" y1="54" x2="606" y2="54" stroke="#142E1E" stroke-width="1"/>
 
-      <text x="24" y="80" font-size="13.5" fill="#A98F8B">Interactive terminal portfolio with a virtual file</text>
-      <text x="24" y="102" font-size="13.5" fill="#A98F8B">system, mini-games and theme switching.</text>
+      <text x="24" y="80" font-size="13.5" fill="#7DA68C">Interactive terminal portfolio with a virtual file</text>
+      <text x="24" y="102" font-size="13.5" fill="#7DA68C">system, mini-games and theme switching.</text>
 
-      <!-- Language dot + tags -->
-      <rect x="24" y="132" width="11" height="11" rx="3" fill="#3178C6" stroke="#2E1A1C" stroke-width="0.8"/>
-      <text x="42" y="142" font-size="12.5" fill="#FBF3EC">TypeScript</text>
-      <g transform="translate(541, 126)">
-      <rect x="0" y="0" width="63" height="24" rx="6" fill="#24100F" stroke="#2E1A1C" stroke-width="1"/>
-      <text x="31.5" y="16" text-anchor="middle" font-size="11" fill="#A98F8B">CLI UI</text>
+      <!-- Language dot + live stars/forks + tags -->
+      <rect x="24" y="132" width="11" height="11" rx="3" fill="#3178C6" stroke="#142E1E" stroke-width="0.8"/>
+      <text x="42" y="142" font-size="12.5" fill="#E6F7EC">TypeScript</text>
+      <g transform="translate(543, 126)">
+      <rect x="0" y="0" width="61" height="24" rx="6" fill="#0E2016" stroke="#142E1E" stroke-width="1"/>
+      <text x="30.5" y="16" text-anchor="middle" font-size="11" fill="#7DA68C">CLI UI</text>
     </g>
-      <g transform="translate(484, 126)">
-      <rect x="0" y="0" width="49" height="24" rx="6" fill="#24100F" stroke="#2E1A1C" stroke-width="1"/>
-      <text x="24.5" y="16" text-anchor="middle" font-size="11" fill="#A98F8B">Vite</text>
+      <g transform="translate(489, 126)">
+      <rect x="0" y="0" width="46" height="24" rx="6" fill="#0E2016" stroke="#142E1E" stroke-width="1"/>
+      <text x="23" y="16" text-anchor="middle" font-size="11" fill="#7DA68C">Vite</text>
     </g>
-      <g transform="translate(420, 126)">
-      <rect x="0" y="0" width="56" height="24" rx="6" fill="#24100F" stroke="#2E1A1C" stroke-width="1"/>
-      <text x="28" y="16" text-anchor="middle" font-size="11" fill="#A98F8B">React</text>
+      <g transform="translate(427, 126)">
+      <rect x="0" y="0" width="54" height="24" rx="6" fill="#0E2016" stroke="#142E1E" stroke-width="1"/>
+      <text x="27" y="16" text-anchor="middle" font-size="11" fill="#7DA68C">React</text>
     </g>
     </g>
   

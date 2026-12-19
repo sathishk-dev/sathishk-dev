@@ -447,11 +447,11 @@ function buildSampleData(username) {
       followers: 18,
     },
     languages: [
-      { name: 'JavaScript', color: '#E1141A', size: 420000, percent: 42 },
-      { name: 'TypeScript', color: '#9A0B10', size: 220000, percent: 22 },
-      { name: 'Python', color: '#F08A80', size: 170000, percent: 17 },
-      { name: 'CSS', color: '#C94B4F', size: 110000, percent: 11 },
-      { name: 'HTML', color: '#F7C6BF', size: 80000, percent: 8 },
+      { name: 'JavaScript', color: '#196127', size: 420000, percent: 42 },
+      { name: 'TypeScript', color: '#26A641', size: 220000, percent: 22 },
+      { name: 'Python', color: '#40C463', size: 170000, percent: 17 },
+      { name: 'CSS', color: '#9BE9A8', size: 110000, percent: 11 },
+      { name: 'HTML', color: '#4E6E59', size: 80000, percent: 8 },
     ],
     calendar: { totalContributions, weeks },
     streaks: {
@@ -583,9 +583,9 @@ async function renderHeader(config, palette, mode, portraitGrid) {
   const rand = seededRand(1337);
   const bgCellRects = [];
   const letterRects = [];
-  const letterFinal = mode === 'light' ? palette.squares[4] : palette.squares[4];
-  const letterMid = mode === 'light' ? palette.squares[3] : palette.squares[3];
-  const sheenColor = mode === 'light' ? '#FF5A5E' : '#FFD4CF';
+  const letterFinal = palette.squares[4];
+  const letterMid = palette.squares[3];
+  const sheenColor = mode === 'light' ? '#57EC74' : '#C2FFD0';
 
   for (let r = 0; r < rows; r += 1) {
     for (let c = 0; c < cols; c += 1) {
@@ -1124,7 +1124,7 @@ async function renderStreak(data, palette) {
     heading +
     badgeText +
     months.join('') +
-    'LessMoreTotal contributionsCurrent streakLongest streakpast year' +
+    'LessMoreTotal contributionsCurrent streakLongest streakpast 1 year' +
     totalStr +
     curStr +
     curRange +
@@ -1139,15 +1139,26 @@ async function renderStreak(data, palette) {
   const pitch = 15.6;
   const sq = 12;
 
-  const flatCounts = weeks.flatMap((w) => w.contributionDays.map((d) => d.contributionCount)).filter((c) => c > 0);
-  const maxC = Math.max(1, ...flatCounts);
+  const flatCounts = weeks
+    .flatMap((w) => w.contributionDays.map((d) => d.contributionCount))
+    .filter((c) => c > 0)
+    .sort((a, b) => a - b);
+
+  // Quartile-based bucketing matches GitHub's own green density so normal 1-3 commit days still glow brightly
+  const qVal = (p) => {
+    if (flatCounts.length === 0) return 1;
+    const pos = Math.min(flatCounts.length - 1, Math.floor(p * flatCounts.length));
+    return flatCounts[pos];
+  };
+  const t1 = Math.max(1, qVal(0.25));
+  const t2 = Math.max(t1 + 1, qVal(0.5));
+  const t3 = Math.max(t2 + 1, qVal(0.78));
 
   const levelFor = (c) => {
     if (c <= 0) return 0;
-    const ratio = c / maxC;
-    if (ratio <= 0.25) return 1;
-    if (ratio <= 0.5) return 2;
-    if (ratio <= 0.75) return 3;
+    if (c <= t1) return 1;
+    if (c <= t2) return 2;
+    if (c <= t3) return 3;
     return 4;
   };
 
@@ -1270,7 +1281,7 @@ async function renderStreak(data, palette) {
     <line x1="874" y1="68" x2="874" y2="${H - 22}" stroke="${palette.border}" stroke-width="1" stroke-dasharray="4 4"/>
 
     <!-- Side stats -->
-    ${statBlock(66, 'Total contributions', totalStr, 'past year', false)}
+    ${statBlock(66, 'Total contributions', totalStr, 'past 1 year', false)}
     ${statBlock(138, 'Current streak', curStr, curRange, false)}
     ${statBlock(210, 'Longest streak', longStr, longRange, true)}
   `;
@@ -1290,11 +1301,48 @@ async function renderStreak(data, palette) {
 // Card 7a: Projects Heading (1280 x 68)
 // ---------------------------------------------------------------------------
 
-async function renderProjectsHeader(config, palette) {
+function resolveProjects(config, data) {
+  const fallbackByName = new Map(config.projects.map((p) => [p.name.toLowerCase(), p]));
+  if (data.isSample) {
+    return { projects: config.projects.slice(0, 4), isLivePinned: false };
+  }
+
+  const repoByName = new Map((data.repos || []).map((r) => [r.name.toLowerCase(), r]));
+  const hydrate = (repo, fallback) => ({
+    name: repo.name || fallback?.name || '',
+    url: repo.url || fallback?.url || `https://github.com/${config.username}/${repo.name}`,
+    description: repo.description || fallback?.description || 'Open-source repository on GitHub.',
+    language: repo.primaryLanguage?.name || fallback?.language || 'Code',
+    languageColor: repo.primaryLanguage?.color || fallback?.languageColor || '#26A641',
+    tags:
+      repo.topics && repo.topics.length > 0
+        ? repo.topics.slice(0, 3)
+        : fallback?.tags || [],
+    stars: typeof repo.stars === 'number' ? repo.stars : undefined,
+    forks: typeof repo.forks === 'number' ? repo.forks : undefined,
+  });
+
+  if (Array.isArray(data.pinnedRepos) && data.pinnedRepos.length > 0) {
+    const pinned = data.pinnedRepos
+      .slice(0, 4)
+      .map((r) => hydrate(r, fallbackByName.get(r.name.toLowerCase())));
+    return { projects: pinned, isLivePinned: true };
+  }
+
+  const hydrated = config.projects.slice(0, 4).map((p) => {
+    const live = repoByName.get(p.name.toLowerCase());
+    return live ? hydrate(live, p) : p;
+  });
+  return { projects: hydrated, isLivePinned: false };
+}
+
+async function renderProjectsHeader(projects, isLivePinned, palette) {
   const W = 1280;
   const H = 68;
   const heading = 'Featured Projects';
-  const sub = `${config.projects.length} selected repositories`;
+  const sub = isLivePinned
+    ? `${projects.length} pinned repositories · live`
+    : `${projects.length} selected repositories`;
   const chars400 = heading + sub;
   const chars700 = heading;
   const fontCss = await buildFontFaceCss(chars400, chars700);
@@ -1341,15 +1389,19 @@ async function renderProject(project, idx, palette) {
   const H = 176;
   const descLines = wrapText(project.description, 56, 2);
   const tags = (project.tags || []).slice(0, 3);
+  const hasStats = typeof project.stars === 'number';
+  const starsStr = hasStats ? fmtNum(project.stars) : '';
+  const forksStr = hasStats ? fmtNum(project.forks ?? 0) : '';
 
-  const chars400 = project.name + descLines.join('') + project.language + tags.join('') + '→';
+  const chars400 =
+    project.name + descLines.join('') + project.language + tags.join('') + starsStr + forksStr;
   const chars700 = project.name;
   const fontCss = await buildFontFaceCss(chars400, chars700);
 
-  // Tag pills positioned left-to-right near bottom right
+  // Tag pills positioned right-to-left near bottom right
   let tx = W - 26;
   const tagEls = [...tags].reverse().map((tag) => {
-    const pw = Math.max(48, Math.round(tag.length * 7.2 + 20));
+    const pw = Math.max(46, Math.round(tag.length * 7.1 + 18));
     tx -= pw;
     const x = tx;
     tx -= 8;
@@ -1358,6 +1410,23 @@ async function renderProject(project, idx, palette) {
       <text x="${pw / 2}" y="16" text-anchor="middle" font-size="11" fill="${palette.secondary}">${escXml(tag)}</text>
     </g>`;
   });
+
+  // Live star & fork counts beside language dot when real data is available
+  let statsSvg = '';
+  if (hasStats) {
+    const langEnd = 42 + project.language.length * 7.8 + 16;
+    const starIcon = `<path transform="translate(${langEnd.toFixed(1)}, 130) scale(0.58)" fill="${palette.squares[3]}" d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01z"/>`;
+    const starTextX = langEnd + 18;
+    const forkX = starTextX + starsStr.length * 7.6 + 14;
+    const forkIcon = `<g transform="translate(${forkX.toFixed(1)}, 130) scale(0.58)" fill="none" stroke="${palette.secondary}" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="5" r="2.5"/><circle cx="18" cy="5" r="2.5"/><circle cx="12" cy="19" r="2.5"/><path d="M6 7.5v2a4 4 0 0 0 4 4h4a4 4 0 0 0 4-4v-2M12 13.5v3"/></g>`;
+    const forkTextX = forkX + 18;
+    statsSvg = `
+      ${starIcon}
+      <text x="${starTextX.toFixed(1)}" y="142" font-size="12" fill="${palette.secondary}">${escXml(starsStr)}</text>
+      ${forkIcon}
+      <text x="${forkTextX.toFixed(1)}" y="142" font-size="12" fill="${palette.secondary}">${escXml(forksStr)}</text>
+    `;
+  }
 
   const stripSquares = Array.from({ length: 6 }, (_, i) => {
     const d = (idx * 0.16 + i * 0.06).toFixed(2);
@@ -1394,9 +1463,9 @@ async function renderProject(project, idx, palette) {
         .map((ln, i) => `<text x="24" y="${80 + i * 22}" font-size="13.5" fill="${palette.secondary}">${escXml(ln)}</text>`)
         .join('\n      ')}
 
-      <!-- Language dot + tags -->
+      <!-- Language dot + live stars/forks + tags -->
       <rect x="24" y="132" width="11" height="11" rx="3" fill="${langDot}" stroke="${palette.border}" stroke-width="0.8"/>
-      <text x="42" y="142" font-size="12.5" fill="${palette.text}">${escXml(project.language)}</text>
+      <text x="42" y="142" font-size="12.5" fill="${palette.text}">${escXml(project.language)}</text>${statsSvg}
       ${tagEls.join('\n      ')}
     </g>
   `;
@@ -1523,69 +1592,48 @@ async function renderFooter(palette) {
 // ---------------------------------------------------------------------------
 
 function pictureTag(name, widthAttr, alt) {
-  return `<picture>
-    <source media="(prefers-color-scheme: dark)" srcset="profile/cards/${name}-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="profile/cards/${name}-light.svg">
-    <img src="profile/cards/${name}-light.svg" width="${widthAttr}" alt="${escXml(alt)}">
-  </picture>`;
+  return `<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/${name}-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/${name}-light.svg"><img src="profile/cards/${name}-light.svg" width="${widthAttr}" alt="${escXml(alt)}"></picture>`;
 }
 
 function linkedPicture(name, url, widthAttr, alt) {
   return `<a href="${escXml(url)}">${pictureTag(name, widthAttr, alt)}</a>`;
 }
 
-function buildReadme(config) {
+function buildReadme(config, projects) {
   const projectPairs = [];
-  for (let i = 0; i < config.projects.length; i += 2) {
-    const a = config.projects[i];
-    const b = config.projects[i + 1];
+  for (let i = 0; i < projects.length; i += 2) {
+    const a = projects[i];
+    const b = projects[i + 1];
     const pair = [
-      linkedPicture(`project-${i + 1}`, a.url, '49%', `${a.name} — ${a.description}`),
-      b ? linkedPicture(`project-${i + 2}`, b.url, '49%', `${b.name} — ${b.description}`) : '',
+      linkedPicture(`project-${i + 1}`, a.url, '49.5%', `${a.name} — ${a.description}`),
+      b ? linkedPicture(`project-${i + 2}`, b.url, '49.5%', `${b.name} — ${b.description}`) : '',
     ]
       .filter(Boolean)
-      .join('\n  ');
-    projectPairs.push(`<p align="center">\n  ${pair}\n</p>`);
+      .join(' ');
+    projectPairs.push(`<p align="center">${pair}</p>`);
   }
 
   const linkRow = config.links
-    .map((l, i) => linkedPicture(`link-${i + 1}`, l.url, '23%', `${l.label}: ${l.value}`))
-    .join('\n  ');
+    .map((l, i) => linkedPicture(`link-${i + 1}`, l.url, '24.2%', `${l.label}: ${l.value}`))
+    .join(' ');
 
-  return `<p align="center">
-  ${pictureTag('header', '100%', `${config.name} — ${config.role} (${config.location})`)}
-</p>
+  return `<p align="center">${pictureTag('header', '100%', `${config.name} — ${config.role} (${config.location})`)}</p>
 
-<p align="center">
-  ${pictureTag('about', '100%', 'About me as a git log graph')}
-</p>
+<p align="center">${pictureTag('about', '100%', 'About me as a git log graph')}</p>
 
-<p align="center">
-  ${pictureTag('stack', '100%', `Tech stack: ${config.stack.map((t) => t.name).join(', ')}`)}
-</p>
+<p align="center">${pictureTag('stack', '100%', `Tech stack: ${config.stack.map((t) => t.name).join(', ')}`)}</p>
 
-<p align="center">
-  ${pictureTag('stats', '49%', 'GitHub stats')}
-  ${pictureTag('languages', '49%', 'Top languages')}
-</p>
+<p align="center">${pictureTag('stats', '49.5%', 'GitHub stats')} ${pictureTag('languages', '49.5%', 'Top languages')}</p>
 
-<p align="center">
-  ${pictureTag('streak', '100%', 'Contribution calendar and streaks')}
-</p>
+<p align="center">${pictureTag('streak', '100%', 'Contribution calendar and streaks')}</p>
 
-<p align="center">
-  ${pictureTag('projects-header', '100%', 'Featured Projects')}
-</p>
+<p align="center">${pictureTag('projects-header', '100%', 'Featured Projects')}</p>
 
 ${projectPairs.join('\n\n')}
 
-<p align="center">
-  ${linkRow}
-</p>
+<p align="center">${linkRow}</p>
 
-<p align="center">
-  ${pictureTag('footer', '100%', 'git push origin main — Everything up-to-date')}
-</p>
+<p align="center">${pictureTag('footer', '100%', 'git push origin main — Everything up-to-date')}</p>
 `;
 }
 
@@ -1596,6 +1644,7 @@ ${projectPairs.join('\n\n')}
 async function main() {
   const config = JSON.parse(await fs.readFile(CONFIG_PATH, 'utf8'));
   const data = await loadData(config.username);
+  const { projects, isLivePinned } = resolveProjects(config, data);
   const photoPath = path.join(ROOT, config.photo);
   const portraitGrid = await buildPortraitGrid(photoPath, config.photoCrop);
 
@@ -1616,9 +1665,9 @@ async function main() {
     await writeCard('stats', mode, await renderStats(data, palette));
     await writeCard('languages', mode, await renderLanguages(data, palette));
     await writeCard('streak', mode, await renderStreak(data, palette));
-    await writeCard('projects-header', mode, await renderProjectsHeader(config, palette));
-    for (let i = 0; i < config.projects.length; i += 1) {
-      await writeCard(`project-${i + 1}`, mode, await renderProject(config.projects[i], i, palette));
+    await writeCard('projects-header', mode, await renderProjectsHeader(projects, isLivePinned, palette));
+    for (let i = 0; i < projects.length; i += 1) {
+      await writeCard(`project-${i + 1}`, mode, await renderProject(projects[i], i, palette));
     }
     for (let i = 0; i < config.links.length; i += 1) {
       await writeCard(`link-${i + 1}`, mode, await renderLink(config.links[i], i, palette));
@@ -1626,7 +1675,7 @@ async function main() {
     await writeCard('footer', mode, await renderFooter(palette));
   }
 
-  const readme = buildReadme(config);
+  const readme = buildReadme(config, projects);
   await fs.writeFile(README_PATH, readme, 'utf8');
 
   const totalKB = (written.reduce((s, w) => s + w.bytes, 0) / 1024).toFixed(1);
