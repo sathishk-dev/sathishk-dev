@@ -1,115 +1,109 @@
-## Hi there 👋 It's me Sathish Kumar
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="profile/cards/header-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="profile/cards/header-light.svg">
+    <img src="profile/cards/header-light.svg" width="100%" alt="SATHISH KUMAR — I&apos;m a Full-Stack Developer and UI/UX Designer. (Karaikudi, India)">
+  </picture>
+</p>
 
-<img align="right" style="object-fit:contain" width="360"  src="https://cdn.dribbble.com/users/2131993/screenshots/4948736/thoughtworks-gif_dribbble.gif">
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="profile/cards/about-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="profile/cards/about-light.svg">
+    <img src="profile/cards/about-light.svg" width="100%" alt="About me as a git log graph">
+  </picture>
+</p>
 
-- 🔭 Here's my [portfolio](https://sathishk-dev.web.app/)                                                 
-- 🌱 I'm a Full-Stack Developer and UI/UX Designer.
-- 💬 Ask me about Tech
-- 📫 How to reach me :
-<br /> [<img src="https://img.shields.io/badge/Gmail-D14836?style=for-the-badge&logo=gmail&logoColor=white" />](mailto:sathish31102004@gmail.com) [<img src="https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white" />](https://www.linkedin.com/in/sathishk-dev/)
-- 😄 Pronouns: Techie
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="profile/cards/stack-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="profile/cards/stack-light.svg">
+    <img src="profile/cards/stack-light.svg" width="100%" alt="Tech stack: React, Node.js, Django, Laravel, JavaScript, Python, Java, OpenSearch, MongoDB, PostgreSQL, Docker, Kafka, AWS, Firebase, Tailwind CSS, Figma">
+  </picture>
+</p>
 
-<br>
-<br>
-<br>
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="profile/cards/stats-light.svg">
+    <img src="profile/cards/stats-light.svg" width="49%" alt="GitHub stats">
+  </picture>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="profile/cards/languages-light.svg">
+    <img src="profile/cards/languages-light.svg" width="49%" alt="Top languages">
+  </picture>
+</p>
 
-### I code in
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="profile/cards/streak-light.svg">
+    <img src="profile/cards/streak-light.svg" width="100%" alt="Contribution calendar and streaks">
+  </picture>
+</p>
 
-<table>
-  <tr>
-    <td align="center">
-      <img height="50" width="50" src="https://icon.icepanel.io/Technology/svg/React.svg"/><br>React & Native
-    </td>
-    <td align="center">
-      <img height="50" width="50" src="https://icon.icepanel.io/Technology/svg/Node.js.svg"/><br>Node.js
-    </td>
-    <td align="center">
-      <img height="50" width="50" src="https://www.svgrepo.com/show/353657/django-icon.svg"/><br>Django
-    </td>
-    <td align="center">
-      <img height="50" width="50" src="https://icon.icepanel.io/Technology/svg/Laravel.svg"/><br>Laravel
-    </td>
-    <td align="center">
-      <img height="50" width="50" src="https://icon.icepanel.io/Technology/svg/JavaScript.svg"/><br>JavaScript
-    </td>
-    <td align="center">
-      <img height="50" width="50" src="https://icon.icepanel.io/Technology/svg/Python.svg"/><br>Python
-    </td>
-    
- </tr>
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="profile/cards/projects-header-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="profile/cards/projects-header-light.svg">
+    <img src="profile/cards/projects-header-light.svg" width="100%" alt="Featured Projects">
+  </picture>
+</p>
 
+<p align="center">
+  <a href="https://github.com/sathishk-dev/terminal-portfolio"><picture>
+    <source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-1-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="profile/cards/project-1-light.svg">
+    <img src="profile/cards/project-1-light.svg" width="49%" alt="terminal-portfolio — Interactive terminal portfolio with a virtual file system, mini-games and theme switching.">
+  </picture></a>
+  <a href="https://github.com/sathishk-dev/illustration-portfolio"><picture>
+    <source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-2-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="profile/cards/project-2-light.svg">
+    <img src="profile/cards/project-2-light.svg" width="49%" alt="illustration-portfolio — Animated personal portfolio built with smooth scroll motion, light/dark themes and responsive layout.">
+  </picture></a>
+</p>
 
-  <tr>
-    <td align="center">
-      <img height="50" width="50" src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/opensearch.svg"/><br>Opensearch
-    </td>
-    <td align="center">
-      <img height="50" width="50" src="https://icon.icepanel.io/Technology/svg/Java.svg"/><br>Java
-    </td>
-    <td align="center">
-      <img height="50" width="50" src="https://icon.icepanel.io/Technology/svg/Logstash.svg"/><br>Logstash
-    </td>
-    <td align="center">
-      <img height="50" width="50" src="https://icon.icepanel.io/Technology/svg/HTML5.svg"/><br>HTML5
-    </td>
-    <td align="center">
-      <img height="50" width="50" src="https://icon.icepanel.io/Technology/svg/CSS3.svg"/><br>CSS3
-    </td>
-    <td align="center">
-      <img height="50" width="50" src="https://icon.icepanel.io/Technology/svg/MongoDB.svg"/><br>MongoDB
-    </td>
-  </tr>
-</table>
+<p align="center">
+  <a href="https://github.com/sathishk-dev/interactive-dot-grid"><picture>
+    <source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-3-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="profile/cards/project-3-light.svg">
+    <img src="profile/cards/project-3-light.svg" width="49%" alt="interactive-dot-grid — Lightweight, zero-dependency interactive dot grid background that responds dynamically to the cursor.">
+  </picture></a>
+  <a href="https://github.com/sathishk-dev/vehicle-rental"><picture>
+    <source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-4-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="profile/cards/project-4-light.svg">
+    <img src="profile/cards/project-4-light.svg" width="49%" alt="vehicle-rental — Full-stack vehicle rental platform for browsing inventory, bookings and fleet management.">
+  </picture></a>
+</p>
 
-### IDE and Tools I Use
+<p align="center">
+  <a href="https://sathishk-dev.web.app/"><picture>
+    <source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-1-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="profile/cards/link-1-light.svg">
+    <img src="profile/cards/link-1-light.svg" width="23%" alt="Portfolio: sathishk-dev.web.app">
+  </picture></a>
+  <a href="https://github.com/sathishk-dev"><picture>
+    <source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-2-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="profile/cards/link-2-light.svg">
+    <img src="profile/cards/link-2-light.svg" width="23%" alt="GitHub: @sathishk-dev">
+  </picture></a>
+  <a href="https://www.linkedin.com/in/sathishk-dev/"><picture>
+    <source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-3-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="profile/cards/link-3-light.svg">
+    <img src="profile/cards/link-3-light.svg" width="23%" alt="LinkedIn: in/sathishk-dev">
+  </picture></a>
+  <a href="mailto:sathish31102004@gmail.com"><picture>
+    <source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-4-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="profile/cards/link-4-light.svg">
+    <img src="profile/cards/link-4-light.svg" width="23%" alt="Email: sathish31102004@gmail.com">
+  </picture></a>
+</p>
 
-<table>
-  <tr>
-    <td align="center">
-      <img height="50" width="50" src="https://icon.icepanel.io/Technology/svg/Visual-Studio-Code-%28VS-Code%29.svg"/><br>VS Code
-    </td>
-    <td align="center">
-      <img height="50" width="50" src="https://icon.icepanel.io/Technology/svg/Git.svg"/><br>Git
-    </td>
-    <td align="center">
-      <img height="50" width="50" src="https://icon.icepanel.io/Technology/svg/Anaconda.svg"/><br>Anaconda
-    </td>
-    <td align="center">
-      <img height="50" width="50" src="https://icon.icepanel.io/Technology/svg/Docker.svg"/><br>Docker
-    </td>
-    <td align="center">
-      <img height="50" width="50" src="https://icon.icepanel.io/Technology/svg/Firebase.svg"/><br>Firebase
-    </td>
-    <td align="center">
-      <img height="50" width="50" src="https://www.svgrepo.com/show/353685/eclipse-icon.svg"/><br>Eclipse
-    </td>
-  </tr>
-
-  <tr>
-
-  <td align="center">
-      <img height="50" width="50" src="https://icon.icepanel.io/Technology/svg/PostgresSQL.svg"/><br>PostgreSql
-    </td>
-    <td align="center">
-      <img height="50" width="50" src="https://cdn.prod.website-files.com/62038ffc9cd2db4558e3c7b7/623b44a1913c46041e39c836_kafka.svg"/><br>Kafka
-    </td>
-    <td align="center">
-      <img height="50" width="50" src="https://www.svgrepo.com/show/331300/aws.svg"/><br>AWS
-    </td>
-    <td align="center">
-      <img height="50" width="50" src="https://icon.icepanel.io/Technology/svg/Adobe-Photoshop.svg"/><br>Photoshop
-    </td>
-    <td align="center">
-      <img height="50" width="50" src="https://icon.icepanel.io/Technology/svg/Figma.svg"/><br>Figma
-    </td>
-    <td align="center">
-      <img height="50" width="50" src="https://icon.icepanel.io/Technology/svg/Tailwind-CSS.svg"/><br>Tailwind
-    </td>
-  </tr>
-</table>
-
-<br>
-
-![Profile view counter on GitHub](https://komarev.com/ghpvc/?username=sathishk-dev)
-
-
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="profile/cards/footer-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="profile/cards/footer-light.svg">
+    <img src="profile/cards/footer-light.svg" width="100%" alt="git push origin main — Everything up-to-date">
+  </picture>
+</p>

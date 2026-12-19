@@ -1,0 +1,18 @@
+{
+  "name": "sathishk-dev-profile",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Animated SVG profile README generator for sathishk-dev",
+  "scripts": {
+    "fetch": "node profile/fetch.mjs",
+    "render": "node profile/render.mjs",
+    "build": "node profile/fetch.mjs && node profile/render.mjs"
+  },
+  "dependencies": {
+    "@fontsource/jetbrains-mono": "5.2.8",
+    "sharp": "0.34.5",
+    "simple-icons": "16.12.0",
+    "subset-font": "2.4.0"
+  }
+}

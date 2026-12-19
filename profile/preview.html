@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>sathishk-dev — Profile README Preview</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      background: #0d1117;
+      color: #e6edf3;
+    }
+    .bar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 20px;
+      background: #161b22;
+      border-bottom: 1px solid #30363d;
+    }
+    .bar h1 {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .controls {
+      display: flex;
+      gap: 8px;
+    }
+    button {
+      font: inherit;
+      font-size: 12px;
+      padding: 6px 12px;
+      border-radius: 6px;
+      border: 1px solid #30363d;
+      background: #21262d;
+      color: #e6edf3;
+      cursor: pointer;
+    }
+    button.active {
+      background: #e1141a;
+      border-color: #e1141a;
+      color: #fff;
+    }
+    main {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 28px;
+      padding: 28px 20px 60px;
+    }
+    .pane {
+      width: 100%;
+      max-width: 896px;
+      border-radius: 12px;
+      padding: 24px;
+      border: 1px solid #30363d;
+    }
+    .pane.light {
+      background: #ffffff;
+      border-color: #d0d7de;
+      color: #1f2328;
+    }
+    .pane.dark {
+      background: #0d1117;
+      border-color: #30363d;
+      color: #e6edf3;
+    }
+    .pane-title {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      opacity: 0.7;
+      margin: 0 0 16px;
+    }
+    .stack p {
+      margin: 0 0 10px;
+      text-align: center;
+    }
+    .stack img {
+      vertical-align: top;
+      display: inline-block;
+    }
+    .stack a {
+      text-decoration: none;
+    }
+    .row-2 img, .row-2 a { width: 49%; display: inline-block; }
+    .row-2 a img { width: 100%; }
+    .row-2 { display: flex; justify-content: space-between; gap: 1.5%; margin-bottom: 10px; }
+    .row-4 { display: flex; justify-content: space-between; gap: 1.5%; margin-bottom: 10px; }
+    .row-4 a { width: 23.8%; display: inline-block; }
+    .row-4 a img { width: 100%; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div class="bar">
+    <h1>sathishk-dev — Profile Cards Preview (GitHub README width: 896px)</h1>
+    <div class="controls">
+      <button id="btn-both" class="active">Both</button>
+      <button id="btn-light">Light</button>
+      <button id="btn-dark">Dark</button>
+      <button id="btn-reload">Replay animations</button>
+    </div>
+  </div>
+  <main id="root"></main>
+
+  <script>
+    const cacheBust = () => `?t=${Date.now()}`;
+    const cardUrl = (name, mode, cb) => `cards/${name}-${mode}.svg${cb}`;
+
+    const projects = [
+      ['project-1', 'https://github.com/sathishk-dev/terminal-portfolio', 'terminal-portfolio'],
+      ['project-2', 'https://github.com/sathishk-dev/illustration-portfolio', 'illustration-portfolio'],
+      ['project-3', 'https://github.com/sathishk-dev/interactive-dot-grid', 'interactive-dot-grid'],
+      ['project-4', 'https://github.com/sathishk-dev/vehicle-rental', 'vehicle-rental'],
+    ];
+
+    const links = [
+      ['link-1', 'https://sathishk-dev.web.app/', 'Portfolio'],
+      ['link-2', 'https://github.com/sathishk-dev', 'GitHub'],
+      ['link-3', 'https://www.linkedin.com/in/sathishk-dev/', 'LinkedIn'],
+      ['link-4', 'mailto:sathish31102004@gmail.com', 'Email'],
+    ];
+
+    function buildPane(mode, cb) {
+      return `
+        <section class="pane ${mode}" id="pane-${mode}">
+          <div class="pane-title">GitHub ${mode} mode · 896px</div>
+          <div class="stack">
+            <p><img src="${cardUrl('header', mode, cb)}" width="100%" alt="Header"></p>
+            <p><img src="${cardUrl('about', mode, cb)}" width="100%" alt="About"></p>
+            <p><img src="${cardUrl('stack', mode, cb)}" width="100%" alt="Stack"></p>
+            <div class="row-2">
+              <img src="${cardUrl('stats', mode, cb)}" alt="Stats">
+              <img src="${cardUrl('languages', mode, cb)}" alt="Languages">
+            </div>
+            <p><img src="${cardUrl('streak', mode, cb)}" width="100%" alt="Streak"></p>
+            <p><img src="${cardUrl('projects-header', mode, cb)}" width="100%" alt="Featured Projects"></p>
+            <div class="row-2">
+              ${projects.slice(0, 2).map(([k, u, a]) => `<a href="${u}" target="_blank" rel="noreferrer"><img src="${cardUrl(k, mode, cb)}" alt="${a}"></a>`).join('')}
+            </div>
+            <div class="row-2">
+              ${projects.slice(2, 4).map(([k, u, a]) => `<a href="${u}" target="_blank" rel="noreferrer"><img src="${cardUrl(k, mode, cb)}" alt="${a}"></a>`).join('')}
+            </div>
+            <div class="row-4">
+              ${links.map(([k, u, a]) => `<a href="${u}" target="_blank" rel="noreferrer"><img src="${cardUrl(k, mode, cb)}" alt="${a}"></a>`).join('')}
+            </div>
+            <p><img src="${cardUrl('footer', mode, cb)}" width="100%" alt="Footer"></p>
+          </div>
+        </section>
+      `;
+    }
+
+    let currentView = 'both';
+    function render() {
+      const cb = cacheBust();
+      const root = document.getElementById('root');
+      root.innerHTML = buildPane('light', cb) + buildPane('dark', cb);
+      applyView();
+    }
+    function applyView() {
+      const light = document.getElementById('pane-light');
+      const dark = document.getElementById('pane-dark');
+      light.classList.toggle('hidden', currentView === 'dark');
+      dark.classList.toggle('hidden', currentView === 'light');
+      ['both', 'light', 'dark'].forEach((v) => {
+        document.getElementById(`btn-${v}`).classList.toggle('active', currentView === v);
+      });
+    }
+    document.getElementById('btn-both').onclick = () => { currentView = 'both'; applyView(); };
+    document.getElementById('btn-light').onclick = () => { currentView = 'light'; applyView(); };
+    document.getElementById('btn-dark').onclick = () => { currentView = 'dark'; applyView(); };
+    document.getElementById('btn-reload').onclick = () => render();
+    render();
+  </script>
+</body>
+</html>

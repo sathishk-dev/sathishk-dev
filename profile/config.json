@@ -1,0 +1,128 @@
+{
+  "username": "sathishk-dev",
+  "name": "SATHISH KUMAR",
+  "role": "I'm a Full-Stack Developer and UI/UX Designer.",
+  "location": "Karaikudi, India",
+  "photo": "profile/avatar2.png",
+  "photoCrop": {
+    "x": 0.10,
+    "y": 0.0,
+    "size": 0.80,
+    "bgTolerance": 14
+  },
+  "about": [
+    {
+      "message": "feat: building animated SVG profile cards",
+      "date": "today",
+      "head": true
+    },
+    {
+      "message": "learn: diving deeper into OpenSearch, Logstash and Kafka",
+      "date": "this week"
+    },
+    {
+      "message": "ship: launched interactive terminal and illustration portfolios",
+      "date": "last month"
+    },
+    {
+      "message": "init: started crafting full-stack web apps and UI systems",
+      "date": "2024"
+    }
+  ],
+  "stack": [
+    { "name": "React", "icon": "react" },
+    { "name": "Node.js", "icon": "nodedotjs" },
+    { "name": "Django", "icon": "django" },
+    { "name": "Laravel", "icon": "laravel" },
+    { "name": "JavaScript", "icon": "javascript" },
+    { "name": "Python", "icon": "python" },
+    { "name": "Java", "icon": "java" },
+    { "name": "OpenSearch", "icon": "opensearch" },
+    { "name": "MongoDB", "icon": "mongodb" },
+    { "name": "PostgreSQL", "icon": "postgresql" },
+    { "name": "Docker", "icon": "docker" },
+    { "name": "Kafka", "icon": "apachekafka" },
+    { "name": "AWS", "icon": "aws" },
+    { "name": "Firebase", "icon": "firebase" },
+    { "name": "Tailwind CSS", "icon": "tailwindcss" },
+    { "name": "Figma", "icon": "figma" }
+  ],
+  "projects": [
+    {
+      "name": "terminal-portfolio",
+      "url": "https://github.com/sathishk-dev/terminal-portfolio",
+      "description": "Interactive terminal portfolio with a virtual file system, mini-games and theme switching.",
+      "language": "TypeScript",
+      "languageColor": "#3178C6",
+      "tags": ["React", "Vite", "CLI UI"]
+    },
+    {
+      "name": "illustration-portfolio",
+      "url": "https://github.com/sathishk-dev/illustration-portfolio",
+      "description": "Animated personal portfolio built with smooth scroll motion, light/dark themes and responsive layout.",
+      "language": "JavaScript",
+      "languageColor": "#F1E05A",
+      "tags": ["React", "Tailwind", "Framer Motion"]
+    },
+    {
+      "name": "interactive-dot-grid",
+      "url": "https://github.com/sathishk-dev/interactive-dot-grid",
+      "description": "Lightweight, zero-dependency interactive dot grid background that responds dynamically to the cursor.",
+      "language": "JavaScript",
+      "languageColor": "#F1E05A",
+      "tags": ["Canvas", "Zero-Deps", "Animation"]
+    },
+    {
+      "name": "vehicle-rental",
+      "url": "https://github.com/sathishk-dev/vehicle-rental",
+      "description": "Full-stack vehicle rental platform for browsing inventory, bookings and fleet management.",
+      "language": "JavaScript",
+      "languageColor": "#F1E05A",
+      "tags": ["MongoDB", "Express", "React"]
+    }
+  ],
+  "links": [
+    {
+      "label": "Portfolio",
+      "value": "sathishk-dev.web.app",
+      "url": "https://sathishk-dev.web.app/",
+      "icon": "globe"
+    },
+    {
+      "label": "GitHub",
+      "value": "@sathishk-dev",
+      "url": "https://github.com/sathishk-dev",
+      "icon": "github"
+    },
+    {
+      "label": "LinkedIn",
+      "value": "in/sathishk-dev",
+      "url": "https://www.linkedin.com/in/sathishk-dev/",
+      "icon": "linkedin"
+    },
+    {
+      "label": "Email",
+      "value": "sathish31102004@gmail.com",
+      "url": "mailto:sathish31102004@gmail.com",
+      "icon": "gmail"
+    }
+  ],
+  "theme": {
+    "light": {
+      "card": "#FBF3EC",
+      "border": "#EAD3CC",
+      "text": "#1E0B0C",
+      "secondary": "#7A5E5A",
+      "squares": ["#F1E2DD", "#F7C6BF", "#F08A80", "#E1141A", "#9A0B10"],
+      "portrait": ["#F1E2DD", "#F7D3CC", "#F7C6BF", "#F08A80", "#E1141A", "#9A0B10", "#64060A"]
+    },
+    "dark": {
+      "card": "#140A0B",
+      "border": "#2E1A1C",
+      "text": "#FBF3EC",
+      "secondary": "#A98F8B",
+      "squares": ["#24100F", "#5A0D12", "#9A1218", "#E1141A", "#FF5A5E"],
+      "portrait": ["#24100F", "#460A0E", "#6E0E14", "#9A1218", "#D0181F", "#F24448", "#FF8F8B"]
+    }
+  }
+}

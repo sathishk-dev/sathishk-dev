@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="630" height="176" viewBox="0 0 630 176" role="img" aria-label="vehicle-rental: Full-stack vehicle rental platform for browsing inventory, bookings and fleet management.">
+  <title>vehicle-rental: Full-stack vehicle rental platform for browsing inventory, bookings and fleet management.</title>
+  <style>
+    @font-face{font-family:'JBMono';font-style:normal;font-weight:400;src:url('data:font/woff2;base64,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') format('woff2');}@font-face{font-family:'JBMono';font-style:normal;font-weight:700;src:url('data:font/woff2;base64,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') format('woff2');}
+    text { font-family: 'JBMono', ui-monospace, SFMono-Regular, Menlo, monospace; }
+    
+    .psq { transform-box: fill-box; transform-origin: center; animation: pSq 12s ease-in-out infinite; }
+    @keyframes pSq {
+      0%, 58% { opacity: 1; transform: scale(1); }
+      65%, 69% { opacity: 0.15; transform: scale(0.4); }
+      76%, 100% { opacity: 1; transform: scale(1); }
+    }
+    .pbody { animation: pFade 12s ease-in-out infinite; }
+    @keyframes pFade {
+      0%, 58% { opacity: 1; transform: translateY(0); }
+      64%, 68% { opacity: 0.25; transform: translateY(4px); }
+      76%, 100% { opacity: 1; transform: translateY(0); }
+    }
+  
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+  </style>
+  <rect x="0.75" y="0.75" width="628.5" height="174.5" rx="14" fill="#140A0B" stroke="#2E1A1C" stroke-width="1.5"/>
+  
+    <g class="pbody" style="animation-delay:0.36s">
+      <!-- Repo square badge -->
+      <rect x="24" y="24" width="16" height="16" rx="4" fill="#E1141A"/>
+      <rect x="28" y="28" width="8" height="8" rx="1.5" fill="#140A0B"/>
+      <text x="50" y="38" font-size="16" font-weight="700" fill="#FBF3EC">vehicle-rental</text>
+      <rect class="psq" x="528" y="28" width="9" height="9" rx="2" fill="#24100F" style="animation-delay:0.48s"/><rect class="psq" x="541" y="28" width="9" height="9" rx="2" fill="#5A0D12" style="animation-delay:0.54s"/><rect class="psq" x="554" y="28" width="9" height="9" rx="2" fill="#9A1218" style="animation-delay:0.60s"/><rect class="psq" x="567" y="28" width="9" height="9" rx="2" fill="#E1141A" style="animation-delay:0.66s"/><rect class="psq" x="580" y="28" width="9" height="9" rx="2" fill="#FF5A5E" style="animation-delay:0.72s"/><rect class="psq" x="593" y="28" width="9" height="9" rx="2" fill="#24100F" style="animation-delay:0.78s"/>
+
+      <line x1="24" y1="54" x2="606" y2="54" stroke="#2E1A1C" stroke-width="1"/>
+
+      <text x="24" y="80" font-size="13.5" fill="#A98F8B">Full-stack vehicle rental platform for browsing</text>
+      <text x="24" y="102" font-size="13.5" fill="#A98F8B">inventory, bookings and fleet management.</text>
+
+      <!-- Language dot + tags -->
+      <rect x="24" y="132" width="11" height="11" rx="3" fill="#F1E05A" stroke="#2E1A1C" stroke-width="0.8"/>
+      <text x="42" y="142" font-size="12.5" fill="#FBF3EC">JavaScript</text>
+      <g transform="translate(548, 126)">
+      <rect x="0" y="0" width="56" height="24" rx="6" fill="#24100F" stroke="#2E1A1C" stroke-width="1"/>
+      <text x="28" y="16" text-anchor="middle" font-size="11" fill="#A98F8B">React</text>
+    </g>
+      <g transform="translate(470, 126)">
+      <rect x="0" y="0" width="70" height="24" rx="6" fill="#24100F" stroke="#2E1A1C" stroke-width="1"/>
+      <text x="35" y="16" text-anchor="middle" font-size="11" fill="#A98F8B">Express</text>
+    </g>
+      <g transform="translate(392, 126)">
+      <rect x="0" y="0" width="70" height="24" rx="6" fill="#24100F" stroke="#2E1A1C" stroke-width="1"/>
+      <text x="35" y="16" text-anchor="middle" font-size="11" fill="#A98F8B">MongoDB</text>
+    </g>
+    </g>
+  
+</svg>
