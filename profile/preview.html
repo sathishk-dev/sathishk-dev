@@ -136,6 +136,9 @@
           <div class="pane-title">GitHub ${mode} mode · 896px</div>
           <div class="stack">
             <p><img src="${cardUrl('header', mode, cb)}" width="100%" alt="Header"></p>
+            <div class="row-4">
+              ${links.map(([k, u, a]) => `<a href="${u}" target="_blank" rel="noreferrer"><img src="${cardUrl(k, mode, cb)}" alt="${a}"></a>`).join('')}
+            </div>
             <p><img src="${cardUrl('about', mode, cb)}" width="100%" alt="About"></p>
             <p><img src="${cardUrl('stack', mode, cb)}" width="100%" alt="Stack"></p>
             <div class="row-2">
@@ -149,9 +152,6 @@
             </div>
             <div class="row-2">
               ${projects.slice(2, 4).map(([k, u, a]) => `<a href="${u}" target="_blank" rel="noreferrer"><img src="${cardUrl(k, mode, cb)}" alt="${a}"></a>`).join('')}
-            </div>
-            <div class="row-4">
-              ${links.map(([k, u, a]) => `<a href="${u}" target="_blank" rel="noreferrer"><img src="${cardUrl(k, mode, cb)}" alt="${a}"></a>`).join('')}
             </div>
             <p><img src="${cardUrl('footer', mode, cb)}" width="100%" alt="Footer"></p>
           </div>

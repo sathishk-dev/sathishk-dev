@@ -1619,6 +1619,8 @@ function buildReadme(config, projects) {
 
   return `<p align="center">${pictureTag('header', '100%', `${config.name} — ${config.role} (${config.location})`)}</p>
 
+<p align="center">${linkRow}</p>
+
 <p align="center">${pictureTag('about', '100%', 'About me as a git log graph')}</p>
 
 <p align="center">${pictureTag('stack', '100%', `Tech stack: ${config.stack.map((t) => t.name).join(', ')}`)}</p>
@@ -1630,8 +1632,6 @@ function buildReadme(config, projects) {
 <p align="center">${pictureTag('projects-header', '100%', 'Featured Projects')}</p>
 
 ${projectPairs.join('\n\n')}
-
-<p align="center">${linkRow}</p>
 
 <p align="center">${pictureTag('footer', '100%', 'git push origin main — Everything up-to-date')}</p>
 `;
