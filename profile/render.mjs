@@ -1606,8 +1606,8 @@ function buildReadme(config, projects) {
     const a = projects[i];
     const b = projects[i + 1];
     const pair = [
-      linkedPicture(`project-${i + 1}`, a.url, '410', `${a.name} — ${a.description}`),
-      b ? linkedPicture(`project-${i + 2}`, b.url, '410', `${b.name} — ${b.description}`) : '',
+      linkedPicture(`project-${i + 1}`, a.url, '416', `${a.name} — ${a.description}`),
+      b ? linkedPicture(`project-${i + 2}`, b.url, '416', `${b.name} — ${b.description}`) : '',
     ]
       .filter(Boolean)
       .join(' ');
@@ -1615,7 +1615,7 @@ function buildReadme(config, projects) {
   }
 
   const linkRow = config.links
-    .map((l, i) => linkedPicture(`link-${i + 1}`, l.url, '172', `${l.label}: ${l.value}`))
+    .map((l, i) => linkedPicture(`link-${i + 1}`, l.url, '206', `${l.label}: ${l.value}`))
     .join(' ');
 
   return `<p align="center">${pictureTag('header', '100%', `${config.name} — ${config.role} (${config.location})`)}</p>
@@ -1626,7 +1626,7 @@ function buildReadme(config, projects) {
 
 <p align="center">${pictureTag('stack', '100%', `Tech stack: ${config.stack.map((t) => t.name).join(', ')}`)}</p>
 
-<p align="center">${pictureTag('stats', '410', 'GitHub stats')} ${pictureTag('languages', '410', 'Top languages')}</p>
+<p align="center">${pictureTag('stats', '416', 'GitHub stats')} ${pictureTag('languages', '416', 'Top languages')}</p>
 
 <p align="center">${pictureTag('streak', '100%', 'Contribution calendar and streaks')}</p>
 
