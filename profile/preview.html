@@ -32,6 +32,7 @@
     }
     .controls {
       display: flex;
+      flex-wrap: wrap;
       gap: 8px;
     }
     button {
@@ -62,6 +63,12 @@
       border-radius: 12px;
       padding: 24px;
       border: 1px solid #30363d;
+      transition: max-width 0.2s ease, padding 0.2s ease;
+    }
+    body.mobile-sim .pane {
+      max-width: 390px;
+      padding: 12px;
+      border-radius: 10px;
     }
     .pane.light {
       background: #ffffff;
@@ -85,28 +92,113 @@
       text-align: center;
     }
     .stack img {
+      max-width: 100%;
+      height: auto;
       vertical-align: top;
       display: inline-block;
     }
     .stack a {
       text-decoration: none;
     }
-    .row-2 img, .row-2 a { width: 49.2%; display: inline-block; }
+    .row-2 {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .row-2 img, .row-2 a { width: calc(50% - 5px); display: inline-block; }
     .row-2 a img { width: 100%; }
-    .row-2 { display: flex; justify-content: space-between; margin-bottom: 10px; }
-    .row-4 { display: flex; justify-content: space-between; margin-bottom: 10px; }
-    .row-4 a { width: 24.1%; display: inline-block; }
+    .row-4 {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .row-4 a { width: calc(25% - 6px); display: inline-block; }
     .row-4 a img { width: 100%; }
     .hidden { display: none; }
+
+    /* Simulated mobile preview (390px) */
+    body.mobile-sim .row-2 {
+      flex-direction: column;
+      gap: 8px;
+    }
+    body.mobile-sim .row-2 img,
+    body.mobile-sim .row-2 a {
+      width: 100%;
+    }
+    body.mobile-sim .row-4 a {
+      width: calc(50% - 4px);
+    }
+    body.mobile-sim .stack p,
+    body.mobile-sim .row-2,
+    body.mobile-sim .row-4 {
+      margin-bottom: 8px;
+    }
+
+    @media (max-width: 640px) {
+      .bar {
+        padding: 10px 12px;
+        gap: 8px;
+      }
+      .bar h1 {
+        font-size: 13px;
+        width: 100%;
+      }
+      .controls {
+        width: 100%;
+        gap: 6px;
+      }
+      button {
+        font-size: 11px;
+        padding: 5px 10px;
+      }
+      #btn-mobile {
+        display: none;
+      }
+      main {
+        padding: 12px 8px 36px;
+        gap: 16px;
+      }
+      .pane {
+        padding: 12px;
+        border-radius: 10px;
+      }
+      .pane-title {
+        font-size: 11px;
+        margin-bottom: 10px;
+      }
+      .row-2 {
+        flex-direction: column;
+        gap: 8px;
+      }
+      .row-2 img,
+      .row-2 a {
+        width: 100%;
+      }
+      .row-4 {
+        gap: 8px;
+      }
+      .row-4 a {
+        width: calc(50% - 4px);
+      }
+      .stack p,
+      .row-2,
+      .row-4 {
+        margin-bottom: 8px;
+      }
+    }
   </style>
 </head>
 <body>
   <div class="bar">
-    <h1>sathishk-dev — Profile Cards Preview (GitHub README width: 896px)</h1>
+    <h1>sathishk-dev — Profile Cards Preview</h1>
     <div class="controls">
       <button id="btn-both" class="active">Both</button>
       <button id="btn-light">Light</button>
       <button id="btn-dark">Dark</button>
+      <button id="btn-mobile">Mobile (390px)</button>
       <button id="btn-reload">Replay animations</button>
     </div>
   </div>
@@ -160,6 +252,7 @@
     }
 
     let currentView = 'both';
+    let mobileSim = false;
     function render() {
       const cb = cacheBust();
       const root = document.getElementById('root');
@@ -171,6 +264,8 @@
       const dark = document.getElementById('pane-dark');
       light.classList.toggle('hidden', currentView === 'dark');
       dark.classList.toggle('hidden', currentView === 'light');
+      document.body.classList.toggle('mobile-sim', mobileSim);
+      document.getElementById('btn-mobile').classList.toggle('active', mobileSim);
       ['both', 'light', 'dark'].forEach((v) => {
         document.getElementById(`btn-${v}`).classList.toggle('active', currentView === v);
       });
@@ -178,6 +273,7 @@
     document.getElementById('btn-both').onclick = () => { currentView = 'both'; applyView(); };
     document.getElementById('btn-light').onclick = () => { currentView = 'light'; applyView(); };
     document.getElementById('btn-dark').onclick = () => { currentView = 'dark'; applyView(); };
+    document.getElementById('btn-mobile').onclick = () => { mobileSim = !mobileSim; applyView(); };
     document.getElementById('btn-reload').onclick = () => render();
     render();
   </script>

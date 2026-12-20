@@ -1113,10 +1113,11 @@ async function renderStreak(data, palette) {
   const H = 284;
   const heading = 'Contribution Streak';
   const badgeText = data.isSample ? 'Sample data' : '';
+  const fmtDays = (n) => `${n} ${n === 1 ? 'day' : 'days'}`;
   const totalStr = fmtNum(data.calendar.totalContributions);
-  const curStr = `${data.streaks.current.count} days`;
+  const curStr = fmtDays(data.streaks.current.count);
   const curRange = fmtDateRange(data.streaks.current.start, data.streaks.current.end);
-  const longStr = `${data.streaks.longest.count} days`;
+  const longStr = fmtDays(data.streaks.longest.count);
   const longRange = fmtDateRange(data.streaks.longest.start, data.streaks.longest.end);
 
   const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -1605,8 +1606,8 @@ function buildReadme(config, projects) {
     const a = projects[i];
     const b = projects[i + 1];
     const pair = [
-      linkedPicture(`project-${i + 1}`, a.url, '49.5%', `${a.name} — ${a.description}`),
-      b ? linkedPicture(`project-${i + 2}`, b.url, '49.5%', `${b.name} — ${b.description}`) : '',
+      linkedPicture(`project-${i + 1}`, a.url, '410', `${a.name} — ${a.description}`),
+      b ? linkedPicture(`project-${i + 2}`, b.url, '410', `${b.name} — ${b.description}`) : '',
     ]
       .filter(Boolean)
       .join(' ');
@@ -1614,7 +1615,7 @@ function buildReadme(config, projects) {
   }
 
   const linkRow = config.links
-    .map((l, i) => linkedPicture(`link-${i + 1}`, l.url, '24.2%', `${l.label}: ${l.value}`))
+    .map((l, i) => linkedPicture(`link-${i + 1}`, l.url, '172', `${l.label}: ${l.value}`))
     .join(' ');
 
   return `<p align="center">${pictureTag('header', '100%', `${config.name} — ${config.role} (${config.location})`)}</p>
@@ -1625,7 +1626,7 @@ function buildReadme(config, projects) {
 
 <p align="center">${pictureTag('stack', '100%', `Tech stack: ${config.stack.map((t) => t.name).join(', ')}`)}</p>
 
-<p align="center">${pictureTag('stats', '49.5%', 'GitHub stats')} ${pictureTag('languages', '49.5%', 'Top languages')}</p>
+<p align="center">${pictureTag('stats', '410', 'GitHub stats')} ${pictureTag('languages', '410', 'Top languages')}</p>
 
 <p align="center">${pictureTag('streak', '100%', 'Contribution calendar and streaks')}</p>
 
