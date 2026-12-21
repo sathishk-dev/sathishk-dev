@@ -415,6 +415,7 @@
     <rect class="day" x="827.6" y="174.0" width="12" height="12" rx="2.5" fill="#0E2016" style="animation-delay:0.77s"/>
     <rect class="day" x="827.6" y="189.6" width="12" height="12" rx="2.5" fill="#26A641" style="animation-delay:0.77s"/>
     <rect class="day" x="843.2" y="96.0" width="12" height="12" rx="2.5" fill="#0E4429" style="animation-delay:0.78s"/>
+    <rect class="day" x="843.2" y="111.6" width="12" height="12" rx="2.5" fill="#0E2016" style="animation-delay:0.78s"/>
 
     <!-- Legend -->
     <g transform="translate(32, 0)">
